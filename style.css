@@ -13,6 +13,33 @@
     --font-body: 'Outfit', sans-serif;
 }
 
+/* Snow Effect */
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -204,6 +231,28 @@ nav {
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--primary-gold);
+    text-shadow: 0 0 5px rgba(198, 163, 99, 0.5);
+}
+
+/* Christmas: Santa Hat on Hover */
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    content: ' 🎅';
+    font-size: 1.2rem;
+    margin-left: 5px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .nav-icons {
@@ -384,9 +433,11 @@ section {
 }
 
 .cta-btn:hover {
-    background: var(--secondary-gold);
+    background: #D42426;
+    /* Christmas Red */
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(198, 163, 99, 0.4);
+    box-shadow: 0 5px 15px rgba(212, 36, 38, 0.4);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.1) 10px, rgba(255, 255, 255, 0.1) 20px);
 }
 
 .brand-marquee {
@@ -418,6 +469,9 @@ section {
 /* Products Section */
 .products-toggle-container {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
     justify-content: center;
     margin-bottom: 2rem;
 }
@@ -439,10 +493,12 @@ section {
 }
 
 .products-toggle-btn:hover {
-    background: var(--secondary-gold);
-    border-color: var(--secondary-gold);
+    background: #D42426;
+    /* Christmas Red */
+    border-color: #D42426;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(198, 163, 99, 0.5);
+    box-shadow: 0 6px 20px rgba(212, 36, 38, 0.5);
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.1) 10px, rgba(255, 255, 255, 0.1) 20px);
 }
 
 .products-toggle-btn i {
@@ -482,6 +538,14 @@ section {
 .filter-btn.active {
     border-color: var(--primary-gold);
     color: var(--primary-gold);
+}
+
+/* Christmas: Active Filter Green */
+.filter-btn.active {
+    background: #165B33;
+    /* Forest Green */
+    border-color: #165B33;
+    color: white;
 }
 
 .products-grid {
@@ -613,8 +677,15 @@ section {
 }
 
 .add-btn:hover {
-    background: var(--primary-gold);
-    color: var(--dark-bg);
+    background: transparent;
+    border-color: #D42426;
+    /* Christmas Red */
+    color: #D42426;
+    box-shadow: 0 0 10px rgba(212, 36, 38, 0.2);
+}
+
+.add-btn:hover::before {
+    content: '🎁 ';
 }
 
 .add-btn:disabled {

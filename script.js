@@ -4,9 +4,9 @@
 const categories = ['Snacks', 'Food', 'Beverages', 'Dairy Products'];
 const brands = [
     'Snickers', 'Pepero', 'Farm Fresh', 'Ayam Brand', '100 Plus',
-    'Maggi', 'Jasmine', 'Kimbal', 'Fanta', 'Yeo\'s',
-    'F&N', 'Spritzer', 'Anchor', 'Adabi', 'Dairy\' Champ',
-    'Monster', 'MariGold', 'Haribo', 'KitKat', 'Oreo'
+    'Maggi', 'Jasmine', 'Kimball', 'Fanta', 'Yeos',
+    'F&N', 'Spritzer', 'Anchor', 'Adabi', 'Dairy\ Champ',
+    'Monster', 'Marigold', 'Haribo', 'KitKat', 'Oreo'
 ];
 
 // Product Data - Now hydrated from DOM
@@ -28,12 +28,90 @@ const progressBar = document.getElementById('progressBar');
 const toast = document.getElementById('toast');
 
 /* --- Initialization --- */
+// --- Christmas Music (15s Timer) ---
+function playChristmasMusic() {
+    const audio = document.getElementById('bg-music');
+    if (!audio) return;
+
+    // Set volume to a pleasant background level
+    audio.volume = 0.5;
+
+    // Try to play immediately
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined) {
+        playPromise.then(_ => {
+            console.log("Audio playing automatically.");
+            startMusicTimer(audio);
+        }).catch(error => {
+            console.log("Autoplay prevented. Waiting for user interaction.");
+            // Add one-time click listener to start music
+            document.addEventListener('click', function unlockAudio() {
+                audio.play();
+                startMusicTimer(audio);
+                document.removeEventListener('click', unlockAudio);
+            }, { once: true });
+        });
+    }
+}
+
+function startMusicTimer(audio) {
+    // Stop after 20 seconds
+    setTimeout(() => {
+        if (!audio.paused) {
+            // Fade out effect
+            let fadeOut = setInterval(() => {
+                if (audio.volume > 0.05) {
+                    audio.volume -= 0.05;
+                } else {
+                    audio.pause();
+                    audio.currentTime = 0; // Reset
+                    clearInterval(fadeOut);
+                    console.log("Audio stopped after 20s.");
+                }
+            }, 200);
+        }
+    }, 20000);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     initBrands();
     initializeProducts(); // Hydrate state from static HTML
     renderProducts('all'); // Display all products initially
     checkLogin();
     updateCartUI();
+    playChristmasMusic(); // Attempt music playback
+
+    // Surprise Me Button
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    if (surpriseBtn) {
+        surpriseBtn.addEventListener('click', () => {
+            const audio = document.getElementById('bg-music');
+            if (audio) {
+                if (audio.paused) {
+                    audio.play().then(() => {
+                        console.log("Surprise! Audio playing.");
+                        surpriseBtn.innerHTML = "Playing... 🎶";
+                        surpriseBtn.classList.add('playing');
+                        // Start 20s timer
+                        startMusicTimer(audio);
+
+                        // Reset button after 20s
+                        setTimeout(() => {
+                            surpriseBtn.innerHTML = "Surprise Me 🎁";
+                            surpriseBtn.classList.remove('playing');
+                        }, 20000);
+
+                    }).catch(e => console.error("Play failed:", e));
+                } else {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    surpriseBtn.innerHTML = "Surprise Me 🎁";
+                    surpriseBtn.classList.remove('playing');
+                }
+            }
+        });
+    }
 
     // Scroll Progress
     window.addEventListener('scroll', () => {
@@ -70,7 +148,46 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    initGlobalSnow();
 });
+
+/* --- Feature: Snow Effect --- */
+function initGlobalSnow() {
+    const snowContainer = document.createElement('div');
+    snowContainer.id = 'snow-container';
+    document.body.appendChild(snowContainer);
+
+    const particleCount = 50; // Number of snowflakes
+
+    for (let i = 0; i < particleCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+
+        // Random properties
+        const size = Math.random() * 5 + 2 + 'px'; // 2px to 7px
+        const left = Math.random() * 100 + 'vw';
+        const duration = Math.random() * 2 + 1 + 's'; // 1s to 3s fall time
+        const delay = Math.random() * 1 + 's'; // Start within first second
+
+        snowflake.style.width = size;
+        snowflake.style.height = size;
+        snowflake.style.left = left;
+        snowflake.style.animationDuration = duration;
+        snowflake.style.animationDelay = delay;
+
+        snowContainer.appendChild(snowflake);
+    }
+
+    // Remove snow after 8 seconds
+    setTimeout(() => {
+        snowContainer.style.transition = 'opacity 1s ease';
+        snowContainer.style.opacity = '0';
+        setTimeout(() => {
+            snowContainer.remove();
+        }, 1000);
+    }, 8000);
+}
 
 /* --- Feature: Brand Marquee --- */
 const teamMembers = [
