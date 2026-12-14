@@ -1,0 +1,1934 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTNP Premium Shop</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Premium Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="nav-content">
+            <div class="logo-section">
+                <!-- Logo Image -->
+                <div class="logo-img">
+                    <img src="assets/logo.png" alt="KTNP Logo"
+                        style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+                </div>
+                <span class="shop-name">KTNP Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <div class="user-icon" onclick="toggleDashboard()">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <div class="menu-toggle" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero-slider">
+            <!-- Ads / Banner Content -->
+            <div class="hero-content fade-in">
+                <h1>Experience Premium Quality</h1>
+                <p>Exclusive Members Only Deals & New Arrivals</p>
+                <div class="badge-container">
+                    <span class="badge best-seller" onclick="filterByBadge('best-seller')" style="cursor: pointer;">Best
+                        Seller</span>
+                    <span class="badge new-arrival" onclick="filterByBadge('new-arrival')" style="cursor: pointer;">New
+                        Arrival</span>
+                </div>
+                <button class="cta-btn" onclick="scrollToSection('products')">Shop Now</button>
+            </div>
+        </div>
+
+        <!-- Brand Auto-Scroll Container -->
+        <div class="brand-marquee">
+            <div class="marquee-content" id="brandList">
+                <!-- Javascript will populate 15-20 brands here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="products-toggle-container">
+            <button class="products-toggle-btn" onclick="toggleProducts()">
+                <i class="fa-solid fa-eye" id="toggleIcon"></i>
+                <span id="toggleText">Hide Products</span>
+            </button>
+        </div>
+        <h2 class="section-title">Our Collections</h2>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+            <button class="filter-btn" onclick="filterProducts('snack')">Snacks</button>
+            <button class="filter-btn" onclick="filterProducts('food')">Food</button>
+            <button class="filter-btn" onclick="filterProducts('beverage')">Beverages</button>
+            <button class="filter-btn" onclick="filterProducts('dairy')">Dairy</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- 1. KitKat Original -->
+            <div class="product-card" data-id="1" data-category="Snacks" data-name="KitKat Chocolate Bar Original"
+                data-price="3.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/images/kitkat_original.png" alt="KitKat Original">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small (45g)<br>
+                                A classic milk chocolate bar with a crispy wafer center, coated in smooth chocolate.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">KitKat Original</h3>
+                    <p class="product-price">RM 3.50</p>
+                    <p class="product-stock">Stock: <span id="stock-1">4</span></p>
+                    <button class="add-btn" onclick="addToCart(1)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 2. KitKat Matcha -->
+            <div class="product-card" data-id="2" data-category="Snacks" data-name="KitKat Greentea Matcha"
+                data-price="4.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/images/kitkat_matcha.png" alt="KitKat Matcha">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small (45g)<br>
+                                A unique chocolate bar featuring a crisp wafer layered with rich matcha-flavored cream
+                                and coated in smooth white chocolate.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">KitKat Matcha</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-2">4</span></p>
+                    <button class="add-btn" onclick="addToCart(2)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 3. KitKat Strawberry -->
+            <div class="product-card" data-id="3" data-category="Snacks" data-name="KitKat Strawberry" data-price="4.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/images/kitkat_strawberry.png" alt="KitKat Strawberry">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small (45g)<br>
+                                A crispy wafer chocolate bar coated with strawberry-flavoured chocolate, offering a
+                                sweet and fruity taste with a light crunch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">KitKat Strawberry</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-3">4</span></p>
+                    <button class="add-btn" onclick="addToCart(3)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 4. Pepero White Cookie -->
+            <div class="product-card" data-id="4" data-category="Snacks" data-name="Pepero White Cookie"
+                data-price="3.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/pepero_white_cookie.png" alt="Pepero White Cookie">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Box (32g)<br>
+                                Biscuit sticks coated with white chocolate and cookie bits for added sweetness and
+                                texture.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Pepero White Cookie</h3>
+                    <p class="product-price">RM 3.50</p>
+                    <p class="product-stock">Stock: <span id="stock-4">4</span></p>
+                    <button class="add-btn" onclick="addToCart(4)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 5. Pepero Choco Cookie -->
+            <div class="product-card" data-id="5" data-category="Snacks" data-name="Pepero Choco Cookie"
+                data-price="3.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/pepero_choco_cookie.png" alt="Pepero Choco Cookie">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Box (32g)<br>
+                                Chocolate-coated biscuit sticks mixed with crunchy cookie pieces, providing a rich
+                                chocolate taste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Pepero Choco Cookie</h3>
+                    <p class="product-price">RM 3.50</p>
+                    <p class="product-stock">Stock: <span id="stock-5">4</span></p>
+                    <button class="add-btn" onclick="addToCart(5)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 6. Pepero Almond Cookie -->
+            <div class="product-card" data-id="6" data-category="Snacks" data-name="Pepero Almond Cookie"
+                data-price="3.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/pepero_almond.png" alt="Pepero Almond">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Box (32g)<br>
+                                Chocolate-coated biscuit sticks mixed with crunchy cookie pieces, providing a rich
+                                chocolate taste with almond.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Pepero Almond</h3>
+                    <p class="product-price">RM 3.50</p>
+                    <p class="product-stock">Stock: <span id="stock-6">4</span></p>
+                    <button class="add-btn" onclick="addToCart(6)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 7. Oreo Original (Vanilla) -->
+            <div class="product-card" data-id="7" data-category="Snacks" data-name="Oreo Original Chocolate (Vanilla)"
+                data-price="4.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/product-2.png" alt="Oreo Vanilla">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (137g)<br>
+                                Classic chocolate sandwich cookies filled with smooth vanilla cream, known for their
+                                crunchy texture and rich cocoa flavor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Oreo Vanilla</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-7">4</span></p>
+                    <button class="add-btn" onclick="addToCart(7)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 8. Oreo Original (Cocoa) -->
+            <div class="product-card" data-id="8" data-category="Snacks" data-name="Oreo Original Chocolate (Cocoa)"
+                data-price="5.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/product-1.png" alt="Oreo Cocoa">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (137g)<br>
+                                Classic chocolate sandwich cookies filled with smooth cocoa cream, known for their
+                                crunchy texture and rich cocoa flavor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Oreo Cocoa</h3>
+                    <p class="product-price">RM 5.50</p>
+                    <p class="product-stock">Stock: <span id="stock-8">4</span></p>
+                    <button class="add-btn" onclick="addToCart(8)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 9. Oreo Red Velvet -->
+            <div class="product-card" data-id="9" data-category="Snacks" data-name="Oreo Red Velvet" data-price="5.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/product-3.png" alt="Oreo Red Velvet">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (137g)<br>
+                                Red velvet-flavoured sandwich cookies with cream cheese-style filling, delivering a mild
+                                cocoa taste and creamy sweetness.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Oreo Red Velvet</h3>
+                    <p class="product-price">RM 5.50</p>
+                    <p class="product-stock">Stock: <span id="stock-9">4</span></p>
+                    <button class="add-btn" onclick="addToCart(9)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 10. Haribo Goldbears -->
+            <div class="product-card" data-id="10" data-category="Snacks" data-name="Haribo Goldbears" data-price="7.00"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/haribo_goldbears.jpg" alt="Haribo Goldbears">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (175g)<br>
+                                Iconic fruit-flavoured gummy bears with a chewy texture, available in assorted flavors.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Haribo Goldbears</h3>
+                    <p class="product-price">RM 7.00</p>
+                    <p class="product-stock">Stock: <span id="stock-10">4</span></p>
+                    <button class="add-btn" onclick="addToCart(10)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 11. Haribo Starmix -->
+            <div class="product-card" data-id="11" data-category="Snacks" data-name="Haribo Starmix" data-price="8.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/haribo_starmix.png" alt="Haribo Starmix">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (175g)<br>
+                                A mixed selection of Haribo gummies including rings, bears, hearts, and cola bottles.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Haribo Starmix</h3>
+                    <p class="product-price">RM 8.50</p>
+                    <p class="product-stock">Stock: <span id="stock-11">4</span></p>
+                    <button class="add-btn" onclick="addToCart(11)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 12. Haribo Tangfastics -->
+            <div class="product-card" data-id="12" data-category="Snacks" data-name="Haribo Tangfastics"
+                data-price="9.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/haribo_tangfastics.jpg" alt="Haribo Tangfastics">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (175g)<br>
+                                A variety of sour gummy candies combining sweet and tangy flavors with a chewy bite.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Haribo Tangfastics</h3>
+                    <p class="product-price">RM 9.50</p>
+                    <p class="product-stock">Stock: <span id="stock-12">4</span></p>
+                    <button class="add-btn" onclick="addToCart(12)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 13. Snickers Original -->
+            <div class="product-card" data-id="13" data-category="Snacks" data-name="Snickers Original"
+                data-price="3.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/snickers_original.png" alt="Snickers Original">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Single Bar (45g)<br>
+                                A chocolate bar made with peanuts, caramel, and nougat, coated in milk chocolate for a
+                                rich and filling snack.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Snickers Original</h3>
+                    <p class="product-price">RM 3.50</p>
+                    <p class="product-stock">Stock: <span id="stock-13">4</span></p>
+                    <button class="add-btn" onclick="addToCart(13)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 14. Snickers White -->
+            <div class="product-card" data-id="14" data-category="Snacks" data-name="Snickers White" data-price="4.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/snickers_white.png" alt="Snickers White">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Single Bar (50g)<br>
+                                A variation of Snickers coated in white chocolate while retaining peanuts, caramel, and
+                                nougat inside.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Snickers White</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-14">4</span></p>
+                    <button class="add-btn" onclick="addToCart(14)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 15. Snickers Almond -->
+            <div class="product-card" data-id="15" data-category="Snacks" data-name="Snickers Almond" data-price="4.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/snickers_almond.png" alt="Snickers Almond">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Single Bar (50g)<br>
+                                A Snickers bar that replaces peanuts with almonds, offering a slightly smoother nut
+                                flavor.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Snickers Almond</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-15">4</span></p>
+                    <button class="add-btn" onclick="addToCart(15)">Add to Cart</button>
+                </div>
+            </div>
+            <!-- 16. Jasmine Super 5 Rice -->
+            <div class="product-card" data-id="16" data-category="Food" data-name="Jasmine Super 5 Rice"
+                data-price="28.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/jasmine_super5.png" alt="Jasmine Super 5 Rice">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Large Pack (5kg)<br>
+                                High-quality fragrant rice suitable for daily meals. Soft texture after cooking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Jasmine Super 5 Rice</h3>
+                    <p class="product-price">RM 28.90</p>
+                    <p class="product-stock">Stock: <span id="stock-16">4</span></p>
+                    <button class="add-btn" onclick="addToCart(16)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 17. Jasmine Basmathi Rice -->
+            <div class="product-card" data-id="17" data-category="Food" data-name="Jasmine Basmathi Rice"
+                data-price="35.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/jasmine_basmathi.png" alt="Jasmine Basmathi Rice">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Medium Pack (5kg)<br>
+                                Long-grain basmati rice with aromatic flavor, ideal for briyani and special dishes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Jasmine Basmathi Rice</h3>
+                    <p class="product-price">RM 35.90</p>
+                    <p class="product-stock">Stock: <span id="stock-17">4</span></p>
+                    <button class="add-btn" onclick="addToCart(17)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 18. Jasmine Brown Rice -->
+            <div class="product-card" data-id="18" data-category="Food" data-name="Jasmine Brown Rice"
+                data-price="18.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/jasmine_sunlesom.png" alt="Jasmine Brown Rice">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Small Pack (2kg)<br>
+                                Healthy whole-grain brown rice rich in fiber and nutrients.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Jasmine Brown Rice</h3>
+                    <p class="product-price">RM 18.90</p>
+                    <p class="product-stock">Stock: <span id="stock-18">4</span></p>
+                    <button class="add-btn" onclick="addToCart(18)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 19. Maggi Chicken Instant Noodles -->
+            <div class="product-card" data-id="19" data-category="Food" data-name="Maggi Chicken Instant Noodles"
+                data-price="5.60" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/maggi_ayam.png" alt="Maggi Chicken Noodles">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 5 x 79g<br>
+                                Classic chicken-flavored instant noodles, quick and easy to prepare.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Maggi Chicken Noodles</h3>
+                    <p class="product-price">RM 5.60</p>
+                    <p class="product-stock">Stock: <span id="stock-19">4</span></p>
+                    <button class="add-btn" onclick="addToCart(19)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 20. Maggi Curry Instant Noodles -->
+            <div class="product-card" data-id="20" data-category="Food" data-name="Maggi Curry Instant Noodles"
+                data-price="5.60" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/maggi_kari.png" alt="Maggi Curry Noodles">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 5 x 79g<br>
+                                Spicy curry-flavored instant noodles popular among Malaysians.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Maggi Curry Noodles</h3>
+                    <p class="product-price">RM 5.60</p>
+                    <p class="product-stock">Stock: <span id="stock-20">4</span></p>
+                    <button class="add-btn" onclick="addToCart(20)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 21. Maggi Tomyam Instant Noodles -->
+            <div class="product-card" data-id="21" data-category="Food" data-name="Maggi Tomyam Instant Noodles"
+                data-price="6.20" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/maggi_tomyam.png" alt="Maggi Tomyam Noodles">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 5 x 80g<br>
+                                Hot and sour tomyam-flavored instant noodles inspired by Thai cuisine.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Maggi Tomyam Noodles</h3>
+                    <p class="product-price">RM 6.20</p>
+                    <p class="product-stock">Stock: <span id="stock-21">4</span></p>
+                    <button class="add-btn" onclick="addToCart(21)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 22. Adabi Chicken and Meat Curry Powder -->
+            <div class="product-card" data-id="22" data-category="Food" data-name="Adabi Chicken/Meat Curry"
+                data-price="8.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/adabi_kari_ayam.png" alt="Adabi Chicken Curry">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 250g<br>
+                                Aromatic spice blend for chicken, beef and mutton curries dishes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Adabi Meat Curry</h3>
+                    <p class="product-price">RM 8.50</p>
+                    <p class="product-stock">Stock: <span id="stock-22">4</span></p>
+                    <button class="add-btn" onclick="addToCart(22)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 23. Adabi Fish Curry Powder -->
+            <div class="product-card" data-id="23" data-category="Food" data-name="Adabi Fish Curry Powder"
+                data-price="8.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/adabi_kari_ikan.png" alt="Adabi Fish Curry">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 250g<br>
+                                Special spice mix for fish curry dishes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Adabi Fish Curry</h3>
+                    <p class="product-price">RM 8.50</p>
+                    <p class="product-stock">Stock: <span id="stock-23">4</span></p>
+                    <button class="add-btn" onclick="addToCart(23)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 24. Adabi Briyani Paste -->
+            <div class="product-card" data-id="24" data-category="Food" data-name="Adabi Briyani Paste"
+                data-price="4.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/adabi_briyani.png" alt="Adabi Briyani Paste">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 100g<br>
+                                Ready-to-use briyani paste for quick cooking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Adabi Briyani Paste</h3>
+                    <p class="product-price">RM 4.90</p>
+                    <p class="product-stock">Stock: <span id="stock-24">4</span></p>
+                    <button class="add-btn" onclick="addToCart(24)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 25. Ayam Brand Sardines -->
+            <div class="product-card" data-id="25" data-category="Food" data-name="Ayam Brand Sardines"
+                data-price="8.20" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/ayam_sardines.png" alt="Ayam Brand Sardines">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 425g<br>
+                                Protein-rich sardines in tomato sauce.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Ayam Brand Sardines</h3>
+                    <p class="product-price">RM 8.20</p>
+                    <p class="product-stock">Stock: <span id="stock-25">4</span></p>
+                    <button class="add-btn" onclick="addToCart(25)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 26. Ayam Brand Tuna Chunks -->
+            <div class="product-card" data-id="26" data-category="Food" data-name="Ayam Brand Tuna Chunks"
+                data-price="6.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/ayam_tuna.png" alt="Ayam Brand Tuna">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 185g<br>
+                                Premium tuna chunks for salads and sandwiches.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Ayam Brand Tuna</h3>
+                    <p class="product-price">RM 6.90</p>
+                    <p class="product-stock">Stock: <span id="stock-26">4</span></p>
+                    <button class="add-btn" onclick="addToCart(26)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 27. Ayam Brand Baked Beans -->
+            <div class="product-card" data-id="27" data-category="Food" data-name="Ayam Brand Baked Beans"
+                data-price="4.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/ayam_baked_beans.png" alt="Ayam Brand Baked Beans">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 425g<br>
+                                Ready-to-eat baked beans in tomato sauce.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Ayam Baked Beans</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-27">4</span></p>
+                    <button class="add-btn" onclick="addToCart(27)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 28. Kimball Tomato Sauce -->
+            <div class="product-card" data-id="28" data-category="Food" data-name="Kimball Tomato Sauce"
+                data-price="6.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/kimball_tomato.png" alt="Kimball Tomato Sauce">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 485g<br>
+                                Smooth tomato ketchup suitable for all meals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Kimball Tomato</h3>
+                    <p class="product-price">RM 6.50</p>
+                    <p class="product-stock">Stock: <span id="stock-28">4</span></p>
+                    <button class="add-btn" onclick="addToCart(28)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 29. Kimball Chilli Sauce -->
+            <div class="product-card" data-id="29" data-category="Food" data-name="Kimball Chilli Sauce"
+                data-price="6.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/kimball_chili.png" alt="Kimball Chilli Sauce">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 485g<br>
+                                Spicy chilli sauce for fried and grilled foods.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Kimball Chilli</h3>
+                    <p class="product-price">RM 6.50</p>
+                    <p class="product-stock">Stock: <span id="stock-29">4</span></p>
+                    <button class="add-btn" onclick="addToCart(29)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 30. Kimball Oyster Sauce -->
+            <div class="product-card" data-id="30" data-category="Food" data-name="Kimball Oyster Sauce"
+                data-price="6.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/kimball_oyster.png" alt="Kimball Oyster Sauce">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 510g<br>
+                                Savory oyster sauce for stir-fry dishes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Kimball Oyster</h3>
+                    <p class="product-price">RM 6.90</p>
+                    <p class="product-stock">Stock: <span id="stock-30">4</span></p>
+                    <button class="add-btn" onclick="addToCart(30)">Add to Cart</button>
+                </div>
+            </div>
+            <!-- 31. Anchor Cream Cheese -->
+            <div class="product-card" data-id="31" data-category="Dairy" data-name="Anchor Cream Cheese"
+                data-price="33.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/anchor_cream_cheese.png" alt="Anchor Cream Cheese">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Block pack (1kg)<br>
+                                Smooth and creamy cream cheese suitable for baking, spreading, and desserts such as
+                                cheesecakes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Anchor Cream Cheese</h3>
+                    <p class="product-price">RM 33.90</p>
+                    <p class="product-stock">Stock: <span id="stock-31">4</span></p>
+                    <button class="add-btn" onclick="addToCart(31)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 32. Anchor Salted Butter -->
+            <div class="product-card" data-id="32" data-category="Dairy" data-name="Anchor Salted Butter"
+                data-price="16.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/anchor_butter.png" alt="Anchor Salted Butter">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Standard pack (200g)<br>
+                                Rich and creamy salted butter made from quality dairy, ideal for cooking and baking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Anchor Salted Butter</h3>
+                    <p class="product-price">RM 16.90</p>
+                    <p class="product-stock">Stock: <span id="stock-32">4</span></p>
+                    <button class="add-btn" onclick="addToCart(32)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 33. Anchor Cheddar Slices -->
+            <div class="product-card" data-id="33" data-category="Dairy" data-name="Anchor Cheddar Slices"
+                data-price="10.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/anchor_cheddar.png" alt="Anchor Cheddar Slices">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> 12 slices (200g)<br>
+                                Individually sliced cheddar cheese, convenient for sandwiches and burgers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Anchor Cheddar Slices</h3>
+                    <p class="product-price">RM 10.90</p>
+                    <p class="product-stock">Stock: <span id="stock-33">4</span></p>
+                    <button class="add-btn" onclick="addToCart(33)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 34. Bega Cheddar Block -->
+            <div class="product-card" data-id="34" data-category="Dairy" data-name="Bega Cheddar Block"
+                data-price="15.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/bega_cheddar.png" alt="Bega Cheddar Block">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Block pack (250g)<br>
+                                Firm cheddar cheese with a mild flavour, suitable for slicing, grating, and cooking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Bega Cheddar Block</h3>
+                    <p class="product-price">RM 15.90</p>
+                    <p class="product-stock">Stock: <span id="stock-34">4</span></p>
+                    <button class="add-btn" onclick="addToCart(34)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 35. Bega Tatura Cream Cheese -->
+            <div class="product-card" data-id="35" data-category="Dairy" data-name="Bega Tatura Cream Cheese"
+                data-price="14.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/tatura_cream_cheese.jpg" alt="Bega Tatura Cream Cheese">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Block pack (250g)<br>
+                                Soft and creamy cheese perfect for spreads, baking, and dessert preparation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Bega Tatura Cheese</h3>
+                    <p class="product-price">RM 14.90</p>
+                    <p class="product-stock">Stock: <span id="stock-35">4</span></p>
+                    <button class="add-btn" onclick="addToCart(35)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 36. Bega Pasteurised Cream cheese -->
+            <div class="product-card" data-id="36" data-category="Dairy" data-name="Bega Pasteurised Cream cheese"
+                data-price="17.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/bega_tatura.png" alt="Bega Pasteurised Cream Cheese">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Block pack (250g)<br>
+                                High-quality cream cheese with rich taste and smooth texture.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Bega Cream Cheese</h3>
+                    <p class="product-price">RM 17.90</p>
+                    <p class="product-stock">Stock: <span id="stock-36">4</span></p>
+                    <button class="add-btn" onclick="addToCart(36)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 37. Dairy Champ Evaporated Creamer -->
+            <div class="product-card" data-id="37" data-category="Dairy" data-name="Dairy Champ Evaporated Creamer"
+                data-price="4.20" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/dairy_champ_creamer.png"
+                                    alt="Dairy Champ Evaporated Creamer">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Tin (410g)<br>
+                                Creamy evaporated creamer suitable for tea, coffee, and cooking.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Dairy Champ Creamer</h3>
+                    <p class="product-price">RM 4.20</p>
+                    <p class="product-stock">Stock: <span id="stock-37">4</span></p>
+                    <button class="add-btn" onclick="addToCart(37)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 38. Dairy Champ Full Cream Evaporated Milk -->
+            <div class="product-card" data-id="38" data-category="Dairy"
+                data-name="Dairy Champ Full Cream Evaporated Milk" data-price="4.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/dairy_champ_milk.png"
+                                    alt="Dairy Champ Full Cream Evaporated Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Tin (410g)<br>
+                                Rich and creamy evaporated milk used in beverages and food preparation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Dairy Champ Evap Milk</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-38">4</span></p>
+                    <button class="add-btn" onclick="addToCart(38)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 39. Dairy Champ Sweetened Creamer -->
+            <div class="product-card" data-id="39" data-category="Dairy" data-name="Dairy Champ Sweetened Creamer"
+                data-price="5.30" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/dairy_champ_sweetened.png"
+                                    alt="Dairy Champ Sweetened Creamer">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Tin (500g)<br>
+                                Sweetened creamer commonly used in traditional drinks and desserts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Dairy Champ Sweetened</h3>
+                    <p class="product-price">RM 5.30</p>
+                    <p class="product-stock">Stock: <span id="stock-39">4</span></p>
+                    <button class="add-btn" onclick="addToCart(39)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 40. Farm Fresh Fresh Milk -->
+            <div class="product-card" data-id="40" data-category="Dairy" data-name="Farm Fresh Fresh Milk"
+                data-price="7.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/farm_fresh_milk.png" alt="Farm Fresh Fresh Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (1L)<br>
+                                Fresh cow’s milk with natural creamy taste, suitable for daily consumption.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Farm Fresh Milk</h3>
+                    <p class="product-price">RM 7.90</p>
+                    <p class="product-stock">Stock: <span id="stock-40">4</span></p>
+                    <button class="add-btn" onclick="addToCart(40)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 41. Farm Fresh Strawberry Milk -->
+            <div class="product-card" data-id="41" data-category="Dairy" data-name="Farm Fresh Strawberry Milk"
+                data-price="4.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/farm_fresh_strawberry.png"
+                                    alt="Farm Fresh Strawberry Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Carton (250ml)<br>
+                                Flavoured milk with sweet strawberry taste, ready to drink.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Farm Fresh Strawberry</h3>
+                    <p class="product-price">RM 4.50</p>
+                    <p class="product-stock">Stock: <span id="stock-41">4</span></p>
+                    <button class="add-btn" onclick="addToCart(41)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 42. Farm Fresh Grow Milk Powder -->
+            <div class="product-card" data-id="42" data-category="Dairy" data-name="Farm Fresh Grow Milk Powder"
+                data-price="18.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/farm_fresh_grow.png" alt="Farm Fresh Grow Milk Powder">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Box pack (900g)<br>
+                                Milk powder formulated for growing children (1-3 years old kids), enriched with
+                                essential nutrients.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Farm Fresh Grow</h3>
+                    <p class="product-price">RM 18.90</p>
+                    <p class="product-stock">Stock: <span id="stock-42">4</span></p>
+                    <button class="add-btn" onclick="addToCart(42)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 43. Marigold HL Milk -->
+            <div class="product-card" data-id="43" data-category="Dairy" data-name="Marigold HL Milk" data-price="6.50"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/marigold_hl.png" alt="Marigold HL Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> UHT carton (1L)<br>
+                                Low-fat milk with balanced nutrition, suitable for health-conscious consumers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Marigold HL Milk</h3>
+                    <p class="product-price">RM 6.50</p>
+                    <p class="product-stock">Stock: <span id="stock-43">4</span></p>
+                    <button class="add-btn" onclick="addToCart(43)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 44. Marigold Chocolate Milk -->
+            <div class="product-card" data-id="44" data-category="Dairy" data-name="Marigold Chocolate Milk"
+                data-price="3.80" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/marigold_chocolate.png" alt="Marigold Chocolate Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Carton (250ml)<br>
+                                Chocolate-flavoured milk drink enjoyed by children and adults.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Marigold Chocolate</h3>
+                    <p class="product-price">RM 3.80</p>
+                    <p class="product-stock">Stock: <span id="stock-44">4</span></p>
+                    <button class="add-btn" onclick="addToCart(44)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 45. Marigold Malt Milk -->
+            <div class="product-card" data-id="45" data-category="Dairy" data-name="Marigold Malt Milk"
+                data-price="3.80" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/marigold_malt.png" alt="Marigold Malt Milk">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Carton (250ml)<br>
+                                Malt-flavoured milk beverage that provides energy and nutrition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Marigold Malt Milk</h3>
+                    <p class="product-price">RM 3.80</p>
+                    <p class="product-stock">Stock: <span id="stock-45">4</span></p>
+                    <button class="add-btn" onclick="addToCart(45)">Add to Cart</button>
+                </div>
+            </div>
+            <!-- 46. 100PLUS Original Isotonic Drink -->
+            <div class="product-card" data-id="46" data-category="Beverages" data-name="100PLUS Original"
+                data-price="2.80" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/100plus_original.png" alt="100PLUS Original">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (250ml)<br>
+                                Isotonic beverage that helps replenish fluids and electrolytes lost during physical
+                                activities. Refreshing and lightly carbonated.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">100PLUS Original</h3>
+                    <p class="product-price">RM 2.80</p>
+                    <p class="product-stock">Stock: <span id="stock-46">4</span></p>
+                    <button class="add-btn" onclick="addToCart(46)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 47. 100PLUS Lemon Lime -->
+            <div class="product-card" data-id="47" data-category="Beverages" data-name="100PLUS Lemon Lime"
+                data-price="2.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/100plus_lemon.jpg" alt="100PLUS Lemon Lime">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (250ml)<br>
+                                Lemon-lime flavoured isotonic drink that boosts hydration with a refreshing citrus
+                                taste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">100PLUS Lemon Lime</h3>
+                    <p class="product-price">RM 2.50</p>
+                    <p class="product-stock">Stock: <span id="stock-47">4</span></p>
+                    <button class="add-btn" onclick="addToCart(47)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 48. 100PLUS Zero Sugar -->
+            <div class="product-card" data-id="48" data-category="Beverages" data-name="100PLUS Zero Sugar"
+                data-price="3.70" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/100plus_zero.png" alt="100PLUS Zero Sugar">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (500ml)<br>
+                                Sugar-free isotonic drink suitable for health-conscious consumers while maintaining
+                                hydration benefits.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">100PLUS Zero</h3>
+                    <p class="product-price">RM 3.70</p>
+                    <p class="product-stock">Stock: <span id="stock-48">4</span></p>
+                    <button class="add-btn" onclick="addToCart(48)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 49. Fanta Orange -->
+            <div class="product-card" data-id="49" data-category="Beverages" data-name="Fanta Orange" data-price="2.60"
+                data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/fanta_orange.png" alt="Fanta Orange">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (250ml)<br>
+                                Bright orange-flavoured carbonated soft drink with a fruity and refreshing taste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Fanta Orange</h3>
+                    <p class="product-price">RM 2.60</p>
+                    <p class="product-stock">Stock: <span id="stock-49">4</span></p>
+                    <button class="add-btn" onclick="addToCart(49)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 50. Fanta Strawberry -->
+            <div class="product-card" data-id="50" data-category="Beverages" data-name="Fanta Strawberry"
+                data-price="2.60" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/fanta_raspberry.png" alt="Fanta Strawberry">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (250ml)<br>
+                                Sweet strawberry-flavoured fizzy drink popular among youths and children.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Fanta Strawberry</h3>
+                    <p class="product-price">RM 2.60</p>
+                    <p class="product-stock">Stock: <span id="stock-50">4</span></p>
+                    <button class="add-btn" onclick="addToCart(50)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 51. Fanta Zero Sugar -->
+            <div class="product-card" data-id="51" data-category="Beverages" data-name="Fanta Zero Sugar"
+                data-price="2.80" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/fanta_blood_orange.png" alt="Fanta Zero Sugar">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (250ml)<br>
+                                Sugar-free carbonated drink offering the same fruity taste with fewer calories.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Fanta Zero</h3>
+                    <p class="product-price">RM 2.80</p>
+                    <p class="product-stock">Stock: <span id="stock-51">4</span></p>
+                    <button class="add-btn" onclick="addToCart(51)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 52. Monster Energy Original -->
+            <div class="product-card" data-id="52" data-category="Beverages" data-name="Monster Energy Original"
+                data-price="7.50" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/monster_original.png" alt="Monster Energy Original">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (355ml)<br>
+                                High-energy drink containing caffeine and vitamins to boost alertness and performance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Monster Original</h3>
+                    <p class="product-price">RM 7.50</p>
+                    <p class="product-stock">Stock: <span id="stock-52">4</span></p>
+                    <button class="add-btn" onclick="addToCart(52)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 53. Monster Energy Ultra -->
+            <div class="product-card" data-id="53" data-category="Beverages" data-name="Monster Energy Ultra"
+                data-price="7.90" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/monster_ultra.png" alt="Monster Energy Ultra">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (355ml)<br>
+                                Sugar-free energy drink with a lighter taste while delivering energy and focus.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Monster Ultra</h3>
+                    <p class="product-price">RM 7.90</p>
+                    <p class="product-stock">Stock: <span id="stock-53">4</span></p>
+                    <button class="add-btn" onclick="addToCart(53)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 54. Monster Energy Pipeline Punch -->
+            <div class="product-card" data-id="54" data-category="Beverages" data-name="Monster Pipeline Punch"
+                data-price="8.20" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/monster_rosa.png" alt="Monster Pipeline Punch">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (355ml)<br>
+                                Tropical fruit-flavoured energy drink with a smooth taste and energy boost.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Monster Pipeline</h3>
+                    <p class="product-price">RM 8.20</p>
+                    <p class="product-stock">Stock: <span id="stock-54">4</span></p>
+                    <button class="add-btn" onclick="addToCart(54)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 55. Spritzer Mineral Water -->
+            <div class="product-card" data-id="55" data-category="Beverages" data-name="Spritzer Mineral Water"
+                data-price="1.80" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/spritzer_mineral.png" alt="Spritzer Mineral Water">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (600ml)<br>
+                                Clean and refreshing natural mineral water suitable for daily hydration.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Spritzer Mineral</h3>
+                    <p class="product-price">RM 1.80</p>
+                    <p class="product-stock">Stock: <span id="stock-55">4</span></p>
+                    <button class="add-btn" onclick="addToCart(55)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 56. Spritzer Sparkling Water -->
+            <div class="product-card" data-id="56" data-category="Beverages" data-name="Spritzer Sparkling Water"
+                data-price="4.30" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/spritzer_sparkling.png" alt="Spritzer Sparkling Water">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (325ml)<br>
+                                Carbonated mineral water with fine bubbles for a refreshing sparkling sensation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Spritzer Sparkling</h3>
+                    <p class="product-price">RM 4.30</p>
+                    <p class="product-stock">Stock: <span id="stock-56">4</span></p>
+                    <button class="add-btn" onclick="addToCart(56)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 57. Tinge Grape Soda -->
+            <div class="product-card" data-id="57" data-category="Beverages" data-name="Tinge Grape Soda"
+                data-price="3.30" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/spritzer_tinge.png" alt="Tinge Grape Soda">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (325ml)<br>
+                                Grape-flavoured carbonated soft drink with a bold and fizzy taste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Tinge Grape Soda</h3>
+                    <p class="product-price">RM 3.30</p>
+                    <p class="product-stock">Stock: <span id="stock-57">4</span></p>
+                    <button class="add-btn" onclick="addToCart(57)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 58. Yeo’s Chrysanthemum Tea -->
+            <div class="product-card" data-id="58" data-category="Beverages" data-name="Yeo’s Chrysanthemum Tea"
+                data-price="2.40" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/yeos_chrysanthemum.png" alt="Yeo's Chrysanthemum Tea">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (300ml)<br>
+                                Traditional herbal tea with a light floral sweetness, best served chilled.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Yeo’s Chrysanthemum</h3>
+                    <p class="product-price">RM 2.40</p>
+                    <p class="product-stock">Stock: <span id="stock-58">4</span></p>
+                    <button class="add-btn" onclick="addToCart(58)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 59. Yeo’s Green Tea -->
+            <div class="product-card" data-id="59" data-category="Beverages" data-name="Yeo’s Green Tea"
+                data-price="2.40" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/yeos_jasmine.png" alt="Yeo's Green Tea">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Bottle (500ml)<br>
+                                Refreshing green tea beverage with a mild and soothing taste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Yeo’s Green Tea</h3>
+                    <p class="product-price">RM 2.40</p>
+                    <p class="product-stock">Stock: <span id="stock-59">4</span></p>
+                    <button class="add-btn" onclick="addToCart(59)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 60. Yeo’s Lychee Drink -->
+            <div class="product-card" data-id="60" data-category="Beverages" data-name="Yeo’s Lychee Drink"
+                data-price="2.60" data-stock="4">
+                <div class="product-flip-container">
+                    <div class="product-flip-inner">
+                        <div class="product-front">
+                            <div class="product-img">
+                                <img src="assets/img/products/yeos_lychee.png" alt="Yeo's Lychee Drink">
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <p class="product-desc">
+                                <strong>Size:</strong> Can (300ml)<br>
+                                Sweet and fragrant lychee-flavoured drink with real fruit juice content.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-info-static">
+                    <h3 class="product-title">Yeo’s Lychee</h3>
+                    <p class="product-price">RM 2.60</p>
+                    <p class="product-stock">Stock: <span id="stock-60">4</span></p>
+                    <button class="add-btn" onclick="addToCart(60)">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <h2 class="section-title">About KTNP</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Welcome to KTNP Premium Shop, where quality meets excellence. We have established powerful
+                    partnerships with over 20 global brands to ensure that only the finest products reach our members.
+                </p>
+                <p>Our exponential growth is a testament to our exceptional leadership. Through the strategic operations
+                    of Katrina, the creative marketing of Thiviyashre, the prudent financial management of Nurul, and
+                    the technological innovations of Parsa, this team has transformed a shared vision into a
+                    market-leading reality.</p>
+            </div>
+            <div class="team-section">
+                <h3>Our Team</h3>
+                <div class="team-grid" id="teamGrid">
+                    <!-- Team members added via JS or static -->
+                    <div class="member-card">
+                        <div class="member-img"></div>
+                        <h4>CEO</h4>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-img"></div>
+                        <h4>Manager</h4>
+                    </div>
+                    <div class="member-card">
+                        <div class="member-img"></div>
+                        <h4>Head Chef</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-form-wrapper">
+                <h3>Send us Feedback</h3>
+                <form id="feedbackForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            <div class="map-wrapper">
+                <h3>Find Us</h3>
+                <!-- Map Placeholder -->
+                <div class="map-placeholder" style="border:0; width: 100%; height: 300px;">
+                    <iframe
+                        src="https://maps.google.com/maps?q=UCSI%20University%20Kuala%20Lumpur%20Campus&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <div class="social-media-section">
+        <h3>Connect With Us</h3>
+        <div class="social-icons">
+            <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://wa.me/60123456789" target="_blank" class="social-icon" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:contact@ktnp.com" class="social-icon" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2025 KTNP Premium Shop. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Overlays / Modals -->
+
+    <!-- Auth Modal (Login/Signup) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-content">
+            <span class="close-btn" onclick="toggleDashboard()">&times;</span>
+
+            <div id="loginView">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPass" placeholder="Password" required>
+                    <button type="submit" class="action-btn">Login</button>
+                </form>
+                <p>Don't have an account? <span class="link" onclick="switchAuth('signup')">Sign Up</span></p>
+            </div>
+
+            <div id="signupView" style="display:none;">
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPass" placeholder="Password" required>
+                    <button type="submit" class="action-btn">Sign Up</button>
+                </form>
+                <p>Already have an account? <span class="link" onclick="switchAuth('login')">Login</span></p>
+            </div>
+
+            <!-- Logged In Dashboard View -->
+            <div id="dashboardView" style="display:none;">
+                <h2>Welcome, <span id="userNameDisplay">User</span></h2>
+                <div class="dashboard-stats">
+                    <div class="stat-box">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                    </div>
+                </div>
+
+                <h3>Order History & Tracking</h3>
+                <div class="order-list" id="orderHistory">
+                    <!-- Orders populate here -->
+                    <p class="empty-msg">No previous orders.</p>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Your Cart</h2>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart Items populate here -->
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">RM 0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="processCheckout()">Pay Now / Checkout</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePaymentModal()">&times;</span>
+            <h2>Secure Payment</h2>
+            <form id="paymentForm">
+                <div style="text-align:left; margin-bottom:1rem;">
+                    <label style="color:var(--primary-gold);">Card Number</label>
+                    <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <div style="display:flex; gap:1rem;">
+                    <div style="text-align:left; flex:1;">
+                        <label style="color:var(--primary-gold);">Expiry (MM/YY)</label>
+                        <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div style="text-align:left; flex:1;">
+                        <label style="color:var(--primary-gold);">CVV</label>
+                        <input type="password" id="cardCvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn">Confirm Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tracking Modal -->
+    <div id="trackingModal" class="modal">
+        <div class="modal-content tracking-content">
+            <span class="close-btn" onclick="closeTrackingModal()">&times;</span>
+            <h2>Order Tracking</h2>
+            <div class="tracking-info">
+                <p id="trackId">Order #1234</p>
+                <p id="trackEst">Est. Delivery: --/--/----</p>
+            </div>
+
+            <div class="progress-track">
+                <ul class="step-progress">
+                    <li class="step-item active" id="step-ordered">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Ordered</span>
+                    </li>
+                    <li class="step-item" id="step-processing">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Processing</span>
+                    </li>
+                    <li class="step-item" id="step-shipped">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Delivery</span>
+                    </li>
+                    <li class="step-item" id="step-delivered">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Delivered</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content invoice-content">
+            <span class="close-btn" onclick="closeInvoice()">&times;</span>
+            <div class="invoice-header">
+                <h2>Invoice / Receipt</h2>
+                <p id="invoiceDate">Date: --/--/----</p>
+                <p id="invoiceId">Order ID: #----</p>
+            </div>
+
+            <div class="invoice-body">
+                <div class="invoice-items" id="invoiceItemsList">
+                    <!-- Items populated via JS -->
+                </div>
+            </div>
+
+            <div class="invoice-footer">
+                <div class="total-row">
+                    <span>Grand Total:</span>
+                    <span id="invoiceTotal">RM 0.00</span>
+                </div>
+                <button class="action-btn" onclick="closeInvoice()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action Successful!</div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-container">
+            <img src="assets/logo.png" alt="Loading..." id="loadingLogo">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
